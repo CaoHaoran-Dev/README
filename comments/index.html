@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comments — Haoran Cao</title>
 <link rel="stylesheet" href="../assets/css/home.css">
+<script>
+/* 在 Giscus 脚本之前同步执行，提前确定语言 */
+(function () {
+  var lang = 'en';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('lang');
+    var saved = localStorage.getItem('lang');
+    var nav = (navigator.language || '').toLowerCase();
+    if (q === 'zh-Hans' || q === 'zh-CN') lang = 'zh-CN';
+    else if (q === 'en') lang = 'en';
+    else if (saved === 'zh-Hans' || saved === 'zh-CN') lang = 'zh-CN';
+    else if (saved === 'en') lang = 'en';
+    else if (nav.indexOf('zh') === 0) lang = 'zh-CN';
+  } catch (e) {}
+  document.write('<script src="https://giscus.app/client.js" data-repo="CaoHaoran-Dev/README" data-repo-id="R_kgDOUigxfw" data-category="General" data-category-id="DIC_kwDOUigxf84DLCQP" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="' + lang + '" crossorigin="anonymous" async><\/script>');
+})();
+</script>
 </head>
 <body>
 
@@ -24,26 +42,7 @@
 
 <!-- 评论区 -->
 <section class="section" style="max-width: 800px; margin: 0 auto; padding: 20px 22px;">
-  
-  <!-- Giscus 评论区 -->
   <div class="giscus"></div>
-
-  <!-- Giscus 脚本 -->
-  <script src="https://giscus.app/client.js"
-          data-repo="CaoHaoran-Dev/README"
-          data-repo-id="R_kgDOUigxfw"
-          data-category="General"
-          data-category-id="DIC_kwDOUigxf84DLCQP"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="top"
-          data-theme="light"
-          data-lang="en"
-          crossorigin="anonymous"
-          async>
-  </script>
 </section>
 
 <script src="../assets/js/reveal.js" defer></script>
