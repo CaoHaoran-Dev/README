@@ -27,6 +27,7 @@
   "nav.repoRemote": "RemoteLinkKit 仓库",
   "nav.repoDemo": "Process WebHub 仓库",
   "nav.community": "评论",
+  "nav.fucklang-vscode": "FuckLang VS Code 扩展",
 
   "community.title": "评论 — Haoran Cao",
   "community.h1": "评论",
@@ -312,5 +313,26 @@
   "detail.remotelinkkit.h2.security": "安全性",
   "detail.remotelinkkit.p.security": "6 位配对码从不通过网络明文传输，而是用作 HKDF 输入和 HMAC 证明。配对尝试有速率限制，服务器只存储令牌哈希。ReplayGuard 维护已见序列号的滑动窗口以防止重放攻击。",
   "detail.remotelinkkit.viewRepo": "查看代码仓库 ›",
-  "detail.remotelinkkit.h2.links": "链接"
+  "detail.remotelinkkit.h2.links": "链接",
+
+  "fucklang-vscode.title": "FuckLang for VS Code — Haoran Cao",
+  "fucklang-vscode.eyebrow": "工具",
+  "fucklang-vscode.tagline": "FuckLang 的官方 VS Code 扩展。",
+  "fucklang-vscode.p1": "为 FuckLang 提供一流的编辑器支持：语法高亮、智能代码片段，以及由内置 LSP 驱动的自动补全。",
+  "fucklang-vscode.p2": "无需安装 Go 工具链，也不用手动配置解释器。首次运行时扩展会自动识别你的平台与架构，在后台下载对应的 FuckLang 二进制并缓存，之后直接复用。",
+  "fucklang-vscode.h2.features": "功能",
+  "fucklang-vscode.p.features": "关键字、运算符、内置函数与字符串转义的语法高亮。shit、damn、hell、orgy、bitch 以及 str.*、arr.*、file.* 方法的智能片段。LSP 自动补全：变量、函数、参数、循环变量与命名空间成员。通过运行按钮、右键菜单或 Ctrl/Cmd+F5 一键运行，自动适配 PowerShell、cmd、bash 与 zsh。",
+  "fucklang-vscode.h2.download": "下载",
+  "fucklang-vscode.download": "下载 .vsix（v1.1.0）",
+  "fucklang-vscode.note": "尚未上架 VS Code 扩展市场。下载后通过「扩展 → … → 从 VSIX 安装」即可。",
+  "fucklang-vscode.h2.links": "链接",
+  "fucklang-vscode.repo": "在 GitHub 查看",
+  "fucklang-vscode.spec.version": "版本",
+  "fucklang-vscode.spec.license": "许可证",
+  "fucklang-vscode.spec.platforms": "平台",
+  "fucklang-vscode.spec.arch": "架构",
+
+  "project.fucklang.vscode.title": "VS Code 扩展",
+  "project.fucklang.vscode.desc": "FuckLang 的官方 VS Code 支持——语法高亮、智能片段、LSP 自动补全，以及零配置一键运行。",
+  "project.fucklang.vscode.more": "查看扩展详情 →"
 }

@@ -27,6 +27,7 @@
   "nav.repoRemote": "RemoteLinkKit Repo",
   "nav.repoDemo": "Process WebHub Repo",
   "nav.community": "Comments",
+  "nav.fucklang-vscode": "FuckLang for VS Code",
 
   "community.title": "Comments — Haoran Cao",
   "community.h1": "Comments",
@@ -312,5 +313,26 @@
   "detail.remotelinkkit.h2.security": "Security",
   "detail.remotelinkkit.p.security": "The 6-digit pairing code is never transmitted over the wire; it is used as HKDF input and as an HMAC proof. Pairing attempts are rate-limited, and the server only stores token hashes. A ReplayGuard maintains a sliding window of seen sequence numbers to prevent replay attacks.",
   "detail.remotelinkkit.viewRepo": "View Repository ›",
-  "detail.remotelinkkit.h2.links": "Links"
+  "detail.remotelinkkit.h2.links": "Links",
+
+  "fucklang-vscode.title": "FuckLang for VS Code — Haoran Cao",
+  "fucklang-vscode.eyebrow": "Tooling",
+  "fucklang-vscode.tagline": "The official VS Code extension for FuckLang.",
+  "fucklang-vscode.p1": "First-class editor support for FuckLang: syntax highlighting, smart code snippets, and intelligent auto-completion powered by a built-in LSP.",
+  "fucklang-vscode.p2": "No Go toolchain, no manual interpreter setup. On first run the extension detects your platform and architecture, downloads the matching FuckLang binary in the background, and caches it for later use.",
+  "fucklang-vscode.h2.features": "Features",
+  "fucklang-vscode.p.features": "Syntax highlighting for keywords, operators, built-ins and string escapes. Smart snippets for shit, damn, hell, orgy, bitch, plus str.*, arr.*, file.* methods. LSP auto-completion for variables, functions, parameters, loop variables and namespace members. One-click run via the Run button, context menu, or Ctrl/Cmd+F5 — shell-aware for PowerShell, cmd, bash and zsh.",
+  "fucklang-vscode.h2.download": "Download",
+  "fucklang-vscode.download": "Download .vsix (v1.1.0)",
+  "fucklang-vscode.note": "Not on the VS Code Marketplace yet. After downloading, install via Extensions → … → Install from VSIX.",
+  "fucklang-vscode.h2.links": "Links",
+  "fucklang-vscode.repo": "View on GitHub",
+  "fucklang-vscode.spec.version": "Version",
+  "fucklang-vscode.spec.license": "License",
+  "fucklang-vscode.spec.platforms": "Platforms",
+  "fucklang-vscode.spec.arch": "Architectures",
+
+  "project.fucklang.vscode.title": "VS Code Extension",
+  "project.fucklang.vscode.desc": "Official VS Code support for FuckLang — syntax highlighting, smart snippets, LSP auto-completion, and one-click run with zero configuration.",
+  "project.fucklang.vscode.more": "View extension details →"
 }

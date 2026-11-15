@@ -1,12 +1,16 @@
-/* nav.js — 主站导航，Apple.com 2023 风格
+/* nav.js — 主站导航，Apple.com 风格
  * 桌面端：导航链接直接显示，仅汉堡按钮悬停打开 mega dropdown
- * 移动端：汉堡点击打开顶栏下方全宽面板
+ * 移动端：汉堡点击打开全宽抽屉，链接逐项淡入（学苹果）
+ * 移动端滚动：下滑隐藏顶栏，上滑显示
  * 断点统一 834px，与 CSS 一致
  */
 (function () {
   var path = window.location.pathname;
   var BASE = /^\/README\//.test(path) ? "/README/" : "/";
   var SITE = BASE;
+
+  var prefersReduced = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function buildHTML(t) {
     var T = {
@@ -30,10 +34,11 @@
           { label: t("nav.remoteLinkKit"), href: SITE + "projects/remotelinkkit.html" }
         ]},
         { title: t("nav.other"), links: [
-          { label: t("nav.fucklang"), href: SITE + "projects/fucklang.html" }
+          { label: t("nav.fucklang"), href: SITE + "projects/fucklang.html" },
+          { label: "FuckLang for VS Code", href: SITE + "projects/fucklang-vscode.html" } // 新增扩展入口
         ]},
         { title: t("nav.more"), links: [
-          { label: t("nav.community"),       href: SITE + "comments/" }, // 路径改为 comments/
+          { label: t("nav.community"),       href: SITE + "comments/" },
           { label: t("nav.allProjectsLink"), href: SITE + "projects/" },
           { label: t("nav.stack"),           href: SITE + "#stack" },
           { label: t("nav.about"),           href: SITE + "about/" }
@@ -104,21 +109,12 @@
 
     var drawerHTML =
       '<div class="mobile-drawer">' +
-        '<div class="mobile-drawer-header">' +
-          '<span class="mobile-drawer-title">' + T.drawer.title + '</span>' +
-          '<button class="mobile-drawer-close" aria-label="' + T.drawer.close + '">' +
-            '<svg width="20" height="20" viewBox="0 0 20 20" fill="none">' +
-              '<path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-            '</svg>' +
-          '</button>' +
-        '</div>' +
         '<div class="mobile-drawer-body">' +
           '<div class="drawer-big">' + drawerBig + '</div>' +
           '<div class="drawer-cols">' + drawerCols + '</div>' +
         '</div>' +
       '</div>';
 
-    // megaHTML 被完全移出 nav-shell，避免 backdrop-filter 父级包含块干扰
     return '<div class="nav-shell">' +
              '<header class="global-nav">' +
                '<div class="global-nav-inner">' +
@@ -141,7 +137,6 @@
     var dropdown = document.querySelector('.nav-dropdown');
     var backdrop = document.querySelector('.nav-backdrop');
     var drawer = document.querySelector('.mobile-drawer');
-    var closeBtn = document.querySelector('.mobile-drawer-close');
 
     var isMobile = function () {
       return window.matchMedia('(max-width: 834px)').matches;
@@ -150,6 +145,62 @@
     var setExpanded = function (open) {
       if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
+
+    var drawerItems = drawer
+      ? drawer.querySelectorAll('.drawer-big a, .drawer-group-title, .drawer-group li')
+      : [];
+
+    function clearDrawerDelays() {
+      drawerItems.forEach(function (el) {
+        el.style.transitionDelay = '';
+      });
+    }
+
+    function staggerIn() {
+      if (!drawerItems.length) return;
+      if (prefersReduced) { clearDrawerDelays(); return; }
+      drawerItems.forEach(function (el, i) {
+        el.style.transitionDelay = (200 + i * 20) + 'ms';
+      });
+      window.setTimeout(clearDrawerDelays, 200 + drawerItems.length * 20 + 260);
+    }
+
+    function staggerOut() {
+      if (!drawerItems.length) return;
+      if (prefersReduced) { clearDrawerDelays(); return; }
+      var total = drawerItems.length;
+      drawerItems.forEach(function (el, i) {
+        var dur = Math.min(160 + (total - i) * 20, 240);
+        el.style.transitionDelay = '0ms';
+        el.style.transitionDuration = dur + 'ms';
+      });
+      window.setTimeout(function () {
+        drawerItems.forEach(function (el) {
+          el.style.transitionDelay = '';
+          el.style.transitionDuration = '';
+        });
+      }, 260);
+    }
+
+    function openDrawer() {
+      if (!drawer) return;
+      drawer.classList.add('is-open');
+      if (burger) {
+        burger.classList.add('is-open');
+        burger.setAttribute('aria-expanded', 'true');
+      }
+      staggerIn();
+    }
+
+    function closeDrawer() {
+      if (!drawer) return;
+      staggerOut();
+      drawer.classList.remove('is-open');
+      if (burger) {
+        burger.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    }
 
     if (burger && dropdown) {
       var closeTimer = null;
@@ -195,7 +246,10 @@
       burger.addEventListener('click', function (e) {
         e.preventDefault();
         if (isMobile()) {
-          if (drawer) drawer.classList.add('is-open');
+          if (drawer) {
+            if (drawer.classList.contains('is-open')) closeDrawer();
+            else openDrawer();
+          }
           return;
         }
         toggleDD();
@@ -219,14 +273,10 @@
     }
 
     if (drawer) {
-      var closeDrawer = function () {
-        drawer.classList.remove('is-open');
-      };
-
-      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-
       drawer.addEventListener('click', function (e) {
-        if (e.target === drawer) closeDrawer();
+        if (e.target === drawer || e.target.classList.contains('mobile-drawer-body')) {
+          closeDrawer();
+        }
       });
 
       drawer.querySelectorAll('a').forEach(function (a) {
@@ -244,9 +294,40 @@
         if (backdrop) backdrop.classList.remove('is-open');
         setExpanded(false);
       } else {
-        if (drawer) drawer.classList.remove('is-open');
+        closeDrawer();
+        if (shell) shell.classList.remove('nav-hidden');
       }
     }, { passive: true });
+
+    if (shell) {
+      var lastY = window.scrollY;
+      var ticking = false;
+
+      window.addEventListener('scroll', function () {
+        if (!isMobile()) {
+          shell.classList.remove('nav-hidden');
+          return;
+        }
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var y = window.scrollY;
+          if (y < 10) {
+            shell.classList.remove('nav-hidden');
+            lastY = y;
+            ticking = false;
+            return;
+          }
+          if (y > lastY && y > 44) {
+            shell.classList.add('nav-hidden');
+          } else if (y < lastY) {
+            shell.classList.remove('nav-hidden');
+          }
+          lastY = y;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
   }
 
   function inject() {
